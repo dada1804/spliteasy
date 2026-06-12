@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitEasy - Complete Project Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #8b5cf6;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            color: #8b5cf6;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .header .subtitle {
+            font-size: 20px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .toc {
+            background: #f1f5f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+        }
+
+        .toc h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc ul li {
+            margin: 12px 0;
+        }
+
+        .toc a {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #6d28d9;
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 800;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: #334155;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        h4 {
+            font-size: 18px;
+            color: #475569;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #475569;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin: 8px 0;
+            color: #475569;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .inline-code {
+            background: #f1f5f9;
+            color: #8b5cf6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .highlight-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #8b5cf6;
+            color: white;
+            font-weight: 700;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .component-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background: #fafafa;
+        }
+
+        .component-card h4 {
+            color: #8b5cf6;
+            margin-top: 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            color: #64748b;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 SplitEasy</h1>
+            <p class="subtitle">Complete Project Documentation for Beginners</p>
+        </div>
+
+        <div class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul>
+                <li><a href="#section-1">1. Project Overview</a></li>
+                <li><a href="#section-2">2. What is React Native?</a></li>
+                <li><a href="#section-3">3. React Native vs React Web</a></li>
+                <li><a href="#section-4">4. What is Expo?</a></li>
+                <li><a href="#section-5">5. Firebase Backend</a></li>
+                <li><a href="#section-6">6. Project Architecture</a></li>
+                <li><a href="#section-7">7. Component Breakdown</a></li>
+                <li><a href="#section-8">8. How Data Flows in the App</a></li>
+                <li><a href="#section-9">9. Styling System</a></li>
+                <li><a href="#section-10">10. Key Concepts & Patterns</a></li>
+                <li><a href="#section-11">11. Running the Project</a></li>
+            </ul>
+        </div>
+
+        <div id="section-1" class="section">
+            <h2>1. Project Overview</h2>
+
+            <h3>What is SplitEasy?</h3>
+            <p>SplitEasy is a <strong>bill-splitting mobile application</strong> similar to Splitwise. It helps groups of friends track shared expenses and see who owes whom money.</p>
+
+            <h3>Core Features</h3>
+            <ul>
+                <li><strong>User Authentication:</strong> Sign up and login with email/password</li>
+                <li><strong>Create Groups:</strong> Make private groups with unique shareable codes</li>
+                <li><strong>Join Groups:</strong> Use a code to request joining a group</li>
+                <li><strong>Track Expenses:</strong> Add expenses and specify who paid</li>
+                <li><strong>Automatic Split Calculation:</strong> App calculates how much each person owes</li>
+                <li><strong>Real-time Sync:</strong> Changes appear instantly without refreshing</li>
+                <li><strong>Admin Approval:</strong> Group creators approve/reject join requests</li>
+                <li><strong>Activity History:</strong> Full timeline of all requests (pending, approved, rejected, cancelled)</li>
+                <li><strong>User Profiles:</strong> Edit your name and view account details</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>🎯 Tech Stack:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>React Native (mobile framework)</li>
+                    <li>Expo (development platform)</li>
+                    <li>Firebase Authentication (user login)</li>
+                    <li>Firebase Firestore (real-time database)</li>
+                    <li>React Native Toast Message (notifications)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="section-2" class="section">
+            <h2>2. What is React Native?</h2>
+
+            <h3>The Basics</h3>
+            <p>React Native is a <strong>framework for building mobile apps</strong> using JavaScript and React. Instead of building separate apps for iPhone (iOS) and Android, you write one codebase that works on both platforms.</p>
+
+            <h3>How Does It Work?</h3>
+            <p>React Native uses <strong>native components</strong> instead of web components:</p>
+            <ul>
+                <li>You write JavaScript code</li>
+                <li>React Native translates your code into <strong>actual native UI components</strong></li>
+                <li>The app looks and feels like a real native app (not a web page in a wrapper)</li>
+            </ul>
+
+            <div class="info-box">
+                <p><strong>💡 Key Point:</strong> React Native apps are <em>real native apps</em>. They don't run in a browser or WebView - they use the actual native UI components that iOS and Android provide.</p>
+            </div>
+
+            <h3>Why React Native?</h3>
+            <ul>
+                <li><strong>Cross-platform:</strong> Write once, run on iOS and Android</li>
+                <li><strong>Hot Reload:</strong> See changes instantly while developing</li>
+                <li><strong>JavaScript:</strong> Use a popular language (no need to learn Swift or Kotlin)</li>
+                <li><strong>Large Community:</strong> Tons of libraries and resources</li>
+                <li><strong>Reusable Code:</strong> Share logic between mobile and web (with some adjustments)</li>
+            </ul>
+        </div>
+
+        <div id="section-3" class="section">
+            <h2>3. React Native vs React Web</h2>
+
+            <p>If you know React for web development, React Native feels similar but has important differences:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>React Web</th>
+                        <th>React Native</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Elements</strong></td>
+                        <td><span class="inline-code">&lt;div&gt;</span>, <span class="inline-code">&lt;span&gt;</span>, <span class="inline-code">&lt;h1&gt;</span>, <span class="inline-code">&lt;p&gt;</span></td>
+                        <td><span class="inline-code">&lt;View&gt;</span>, <span class="inline-code">&lt;Text&gt;</span>, <span class="inline-code">&lt;Image&gt;</span>, <span class="inline-code">&lt;ScrollView&gt;</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Styling</strong></td>
+                        <td>CSS files, inline styles, CSS-in-JS</td>
+                        <td>StyleSheet objects (JavaScript), no external CSS files</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Layout</strong></td>
+                        <td>CSS Flexbox, Grid, positioning</td>
+                        <td>Flexbox only (default is column, not row)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Clicks</strong></td>
+                        <td><span class="inline-code">onClick</span></td>
+                        <td><span class="inline-code">onPress</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Text</strong></td>
+                        <td>Can be anywhere</td>
+                        <td>MUST be inside <span class="inline-code">&lt;Text&gt;</span> component</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Units</strong></td>
+                        <td>px, em, rem, %, vh, vw</td>
+                        <td>Just numbers (density-independent pixels)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scrolling</strong></td>
+                        <td>Automatic with CSS overflow</td>
+                        <td>Must use <span class="inline-code">&lt;ScrollView&gt;</span> or <span class="inline-code">&lt;FlatList&gt;</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Navigation</strong></td>
+                        <td>React Router, URLs</td>
+                        <td>React Navigation (stack-based, no URLs)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Form Inputs</strong></td>
+                        <td><span class="inline-code">&lt;input&gt;</span>, <span class="inline-code">&lt;textarea&gt;</span></td>
+                        <td><span class="inline-code">&lt;TextInput&gt;</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Example Comparison</h3>
+
+            <h4>React Web:</h4>
+            <div class="code-block">
+&lt;div style={{ padding: 20, backgroundColor: 'blue' }}&gt;
+    &lt;h1 onClick={handleClick}&gt;Hello World&lt;/h1&gt;
+    &lt;input type="text" placeholder="Name" /&gt;
+&lt;/div&gt;
+            </div>
+
+            <h4>React Native:</h4>
+            <div class="code-block">
+&lt;View style={{ padding: 20, backgroundColor: 'blue' }}&gt;
+    &lt;Text onPress={handlePress}&gt;Hello World&lt;/Text&gt;
+    &lt;TextInput placeholder="Name" /&gt;
+&lt;/View&gt;
+            </div>
+
+            <div class="highlight-box">
+                <strong>⚠️ Important Rules in React Native:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>All text MUST be wrapped in <span class="inline-code">&lt;Text&gt;</span> tags</li>
+                    <li>Use <span class="inline-code">&lt;View&gt;</span> instead of <span class="inline-code">&lt;div&gt;</span></li>
+                    <li>No CSS files - styling is done with JavaScript objects</li>
+                    <li>Use <span class="inline-code">onPress</span> instead of <span class="inline-code">onClick</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="section-4" class="section">
+            <h2>4. What is Expo?</h2>
+
+            <h3>The Problem Expo Solves</h3>
+            <p>React Native requires setting up Xcode (for iOS) and Android Studio (for Android). This is complicated and takes hours. <strong>Expo removes this complexity.</strong></p>
+
+            <h3>What Expo Provides</h3>
+            <ul>
+                <li><strong>Quick Setup:</strong> Start building in minutes, not hours</li>
+                <li><strong>Expo Go App:</strong> Test your app on your phone instantly (no need to build)</li>
+                <li><strong>Built-in APIs:</strong> Camera, location, notifications, etc. - all pre-configured</li>
+                <li><strong>Over-the-Air Updates:</strong> Push updates without going through app stores</li>
+                <li><strong>Easy Building:</strong> Build production apps in the cloud</li>
+            </ul>
+
+            <h3>Expo Workflow</h3>
+            <ol>
+                <li>Install Expo CLI on your computer: <span class="inline-code">npm install -g expo-cli</span></li>
+                <li>Create project: <span class="inline-code">npx create-expo-app MyApp</span></li>
+                <li>Start development server: <span class="inline-code">npx expo start</span></li>
+                <li>Scan QR code with Expo Go app on your phone</li>
+                <li>Your app loads instantly! Changes appear live as you code.</li>
+            </ol>
+
+            <div class="success-box">
+                <strong>✅ Our Project Uses Expo SDK 54</strong>
+                <p style="margin-top: 10px;">This means we're using version 54 of Expo's tools and libraries. Different versions have different features, so always check the docs for your version.</p>
+            </div>
+
+            <h3>Expo vs Bare React Native</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Expo</th>
+                        <th>Bare React Native</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Setup Time</td>
+                        <td>5 minutes</td>
+                        <td>2-4 hours</td>
+                    </tr>
+                    <tr>
+                        <td>Testing on Device</td>
+                        <td>Instant via Expo Go</td>
+                        <td>Must build first</td>
+                    </tr>
+                    <tr>
+                        <td>Native Code Access</td>
+                        <td>Limited (can "eject" if needed)</td>
+                        <td>Full control</td>
+                    </tr>
+                    <tr>
+                        <td>Build Process</td>
+                        <td>Cloud builds (EAS)</td>
+                        <td>Local builds</td>
+                    </tr>
+                    <tr>
+                        <td>Best For</td>
+                        <td>Beginners, MVPs, most apps</td>
+                        <td>Advanced needs, custom native modules</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="section-5" class="section">
+            <h2>5. Firebase Backend</h2>
+
+            <h3>What is Firebase?</h3>
+            <p>Firebase is Google's <strong>Backend-as-a-Service</strong> platform. Instead of building your own server with Node.js/Python/etc., Firebase provides ready-to-use backend services.</p>
+
+            <h3>Firebase Services We Use</h3>
+
+            <h4>1. Firebase Authentication</h4>
+            <ul>
+                <li>Handles user signup and login</li>
+                <li>Stores passwords securely (encrypted)</li>
+                <li>Provides session management (keeps users logged in)</li>
+                <li>Works with email/password, Google, Facebook, etc.</li>
+            </ul>
+
+            <h4>2. Firebase Firestore</h4>
+            <ul>
+                <li>NoSQL database (stores data as documents, not tables)</li>
+                <li><strong>Real-time:</strong> Changes sync automatically to all connected devices</li>
+                <li><strong>Offline support:</strong> Works without internet, syncs when back online</li>
+                <li><strong>Scalable:</strong> Handles millions of users</li>
+            </ul>
+
+            <h3>Firestore Data Structure</h3>
+            <p>Firestore organizes data in <strong>Collections</strong> (like folders) and <strong>Documents</strong> (like files):</p>
+
+            <div class="code-block">
+Firestore Database
+├── users (collection)
+│   ├── user123 (document)
+│   │   ├── name: "John Doe"
+│   │   ├── email: "john@example.com"
+│   │   └── createdAt: "2024-01-15"
+│   └── user456 (document)
+│       ├── name: "Jane Smith"
+│       └── email: "jane@example.com"
+│
+├── groups (collection)
+│   ├── group789 (document)
+│   │   ├── name: "Vacation Trip"
+│   │   ├── code: "ABC123"
+│   │   ├── createdBy: "user123"
+│   │   ├── members: ["user123", "user456"]
+│   │   ├── expenses: [
+│   │   │   { amount: 50, description: "Dinner", paidBy: "user123" }
+│   │   │   { amount: 30, description: "Gas", paidBy: "user456" }
+│   │   │]
+│   │   └── pendingRequests: ["user789"]
+│
+└── groupRequests (collection)
+    └── request001 (document)
+        ├── userId: "user789"
+        ├── groupId: "group789"
+        ├── status: "pending"
+        └── createdAt: "2024-01-20"
+            </div>
+
+            <h3>Real-time Sync with onSnapshot</h3>
+            <p>This is the "magic" of Firebase - when data changes, all connected apps update instantly:</p>
+
+            <div class="code-block">
+// Traditional way (manual refresh needed)
+const data = await getDoc(doc(db, 'groups', groupId));
+
+// Real-time way (auto-updates)
+const unsubscribe = onSnapshot(doc(db, 'groups', groupId), (snapshot) => {
+    // This runs automatically whenever the data changes!
+    const updatedData = snapshot.data();
+    setGroup(updatedData);
+});
+
+// Clean up when component unmounts
+return () => unsubscribe();
+            </div>
+
+            <div class="info-box">
+                <strong>💡 How Real-time Works:</strong>
+                <p style="margin-top: 10px;">Firebase keeps a WebSocket connection open between your app and the server. When someone adds an expense, Firebase instantly pushes that change to everyone viewing the group. No polling, no refresh needed!</p>
+            </div>
+
+            <h3>Firebase Security Rules</h3>
+            <p>Firestore uses rules to control who can read/write data:</p>
+
+            <div class="code-block">
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can read any user's profile (to show names)
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId;
+    }
+
+    // Only members can read group data
+    match /groups/{groupId} {
+      allow read: if request.auth.uid in resource.data.members;
+      allow create: if request.auth != null;
+    }
+  }
+}
+            </div>
+        </div>
+
+        <div id="section-6" class="section">
+            <h2>6. Project Architecture</h2>
+
+            <h3>File Structure</h3>
+            <div class="code-block">
+MyFirstApp/
+├── App.js                    # Main entry point, handles navigation
+├── AuthScreen.js             # Login/signup screen
+├── GroupsScreen.js           # Home screen, list of groups
+├── GroupDetailScreen.js      # Individual group view with expenses
+├── ProfileScreen.js          # User profile editing
+├── RequestsScreen.js         # Join request management
+├── firebaseConfig.js         # Firebase initialization
+├── userUtils.js              # Helper functions (user names, colors)
+├── package.json              # Dependencies and scripts
+├── app.json                  # Expo configuration
+└── node_modules/             # Installed packages
+            </div>
+
+            <h3>App Flow Diagram</h3>
+            <div class="code-block">
+┌─────────────┐
+│   App.js    │ ← Main coordinator
+└──────┬──────┘
+       │
+       ├──→ Not logged in? → AuthScreen.js
+       │                     (Login/Signup)
+       │
+       └──→ Logged in? ────┐
+                           │
+            ┌──────────────┴──────────────┐
+            │                             │
+            ↓                             ↓
+      GroupsScreen.js              ProfileScreen.js
+      (List of groups)             (Edit profile)
+            │
+            ├──→ Click group ──→ GroupDetailScreen.js
+            │                    (Expenses & splits)
+            │
+            └──→ Click bell ───→ RequestsScreen.js
+                                 (Approve/reject requests)
+            </div>
+
+            <h3>Navigation Pattern</h3>
+            <p>Our app uses <strong>state-based navigation</strong> (simpler than React Navigation for small apps):</p>
+
+            <div class="code-block">
+// App.js controls which screen shows
+const [selectedGroup, setSelectedGroup] = useState(null);
+const [showProfile, setShowProfile] = useState(false);
+const [showRequests, setShowRequests] = useState(false);
+
+// Show different screens based on state
+if (showProfile) return &lt;ProfileScreen /&gt;;
+if (showRequests) return &lt;RequestsScreen /&gt;;
+if (selectedGroup) return &lt;GroupDetailScreen /&gt;;
+return &lt;GroupsScreen /&gt;;
+            </div>
+
+            <div class="highlight-box">
+                <strong>💡 Why Not React Navigation?</strong>
+                <p style="margin-top: 10px;">For simple apps with few screens, state-based navigation is easier. For larger apps with tabs, drawers, and complex flows, use React Navigation library.</p>
+            </div>
+        </div>
+
+        <div id="section-7" class="section">
+            <h2>7. Component Breakdown</h2>
+
+            <div class="component-card">
+                <h4>📱 App.js - The Main Controller</h4>
+                <p><strong>Purpose:</strong> The root component that manages authentication state and navigation between screens.</p>
+
+                <p><strong>Key Responsibilities:</strong></p>
+                <ul>
+                    <li>Listen for authentication changes (login/logout)</li>
+                    <li>Decide which screen to show</li>
+                    <li>Pass navigation callbacks to child components</li>
+                    <li>Display Toast notifications</li>
+                </ul>
+
+                <p><strong>How It Works:</strong></p>
+                <div class="code-block">
+// Listen to Firebase auth state
+useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+        setUser(user); // Update user state when login/logout happens
+        setLoading(false);
+    });
+    return () => unsubscribe(); // Cleanup
+}, []);
+
+// Render appropriate screen
+if (!user) return &lt;AuthScreen /&gt;;
+if (showProfile) return &lt;ProfileScreen /&gt;;
+if (selectedGroup) return &lt;GroupDetailScreen /&gt;;
+return &lt;GroupsScreen /&gt;;
+                </div>
+            </div>
+
+            <div class="component-card">
+                <h4>🔐 AuthScreen.js - Login & Signup</h4>
+                <p><strong>Purpose:</strong> Handle user registration and login.</p>
+
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Toggle between login and signup modes</li>
+                    <li>Form validation</li>
+                    <li>Loading states with ActivityIndicator</li>
+                    <li>Toast feedback for success/errors</li>
+                    <li>Beautiful gradient design</li>
+                </ul>
+
+                <p><strong>State Management:</strong></p>
+                <div class="code-block">
+const [name, setName] = useState('');
+const [email, setEmail] = useState('');
+const [password, setPassword] = useState('');
+const [isLogin, setIsLogin] = useState(true); // Toggle mode
+const [loading, setLoading] = useState(false); // Loading state
+                </div>
+
+                <p><strong>Authentication Logic:</strong></p>
+                <div class="code-block">
+// Signup: Create auth account + Firestore user document
+const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+await setDoc(doc(db, 'users', userCredential.user.uid), {
+    name: name.trim(),
+    email: email,
+    createdAt: new Date().toISOString()
+});
+
+// Login: Just sign in
+await signInWithEmailAndPassword(auth, email, password);
+                </div>
+
+                <div class="info-box">
+                    <strong>🔑 Why Two Steps for Signup?</strong>
+                    <p style="margin-top: 10px;">Firebase Auth only stores email/password. We need a separate Firestore document to store the user's name and other profile data.</p>
+                </div>
+            </div>
+
+            <div class="component-card">
+                <h4>🏠 GroupsScreen.js - Home Screen</h4>
+                <p><strong>Purpose:</strong> Display all groups the user belongs to and provide actions to create/join groups.</p>
+
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>User greeting with name (not email)</li>
+                    <li>Profile button with colorful avatar</li>
+                    <li>Notification bell with badge count</li>
+                    <li>List of all groups with member count</li>
+                    <li>Create group modal with privacy toggle</li>
+                    <li>Join group modal with code input</li>
+                    <li>Real-time updates via onSnapshot</li>
+                </ul>
+
+                <p><strong>Real-time Group Listener:</strong></p>
+                <div class="code-block">
+useEffect(() => {
+    const userId = auth.currentUser.uid;
+    const groupsRef = collection(db, 'groups');
+
+    // Query: Get all groups where user is a member
+    const q = query(groupsRef, where('members', 'array-contains', userId));
+
+    // Real-time listener
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+        const groupsData = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+        setGroups(groupsData);
+
+        // Count pending requests for groups where user is admin
+        let totalPending = 0;
+        groupsData.forEach(group => {
+            if (group.createdBy === userId && group.pendingRequests) {
+                totalPending += group.pendingRequests.length;
+            }
+        });
+        setTotalPendingRequests(totalPending);
+    });
+
+    return () => unsubscribe(); // Stop listening when component unmounts
+}, []);
+                </div>
+
+                <p><strong>Create Group Flow:</strong></p>
+                <ol>
+                    <li>User enters group name and selects privacy (private/open)</li>
+                    <li>Generate random 6-character code</li>
+                    <li>Create Firestore document with group data</li>
+                    <li>User is automatically added as first member and admin</li>
+                    <li>Real-time listener picks up the new group and updates UI</li>
+                </ol>
+
+                <div class="code-block">
+// Generate unique code
+const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+// Create group in Firestore
+const groupData = {
+    name: groupName,
+    code: code,
+    createdBy: userId,
+    members: [userId],
+    memberEmails: [userEmail],
+    expenses: [],
+    isPrivate: isPrivate, // If true, requires admin approval
+    createdAt: new Date().toISOString(),
+    pendingRequests: []
+};
+
+await addDoc(collection(db, 'groups'), groupData);
+                </div>
+
+                <p><strong>Join Group Flow (Private Groups):</strong></p>
+                <ol>
+                    <li>User enters group code</li>
+                    <li>Search Firestore for group with that code</li>
+                    <li>If private: Add user to pendingRequests array</li>
+                    <li>If open: Add user directly to members array</li>
+                    <li>Create groupRequest document for history tracking</li>
+                </ol>
+            </div>
+
+            <div class="component-card">
+                <h4>💰 GroupDetailScreen.js - Expense Tracking</h4>
+                <p><strong>Purpose:</strong> Show all expenses for a group and calculate who owes whom.</p>
+
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Display group code prominently</li>
+                    <li>List all expenses with descriptions and amounts</li>
+                    <li>Show who paid for each expense</li>
+                    <li>Calculate balances (who owes what)</li>
+                    <li>Add new expenses</li>
+                    <li>Real-time updates when others add expenses</li>
+                </ul>
+
+                <p><strong>Real-time Group Document Listener:</strong></p>
+                <div class="code-block">
+useEffect(() => {
+    const groupRef = doc(db, 'groups', initialGroup.id);
+
+    // Listen to this specific group document
+    const unsubscribe = onSnapshot(groupRef, (docSnapshot) => {
+        if (docSnapshot.exists()) {
+            setGroup({ id: docSnapshot.id, ...docSnapshot.data() });
+        }
+    });
+
+    return () => unsubscribe();
+}, [initialGroup.id]);
+                </div>
+
+                <p><strong>Balance Calculation Algorithm:</strong></p>
+                <div class="code-block">
+// 1. Calculate total expense amount
+const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+
+// 2. Calculate each person's equal share
+const perPerson = total / memberCount;
+
+// 3. Calculate how much each person has paid
+const balances = {};
+expenses.forEach(expense => {
+    if (!balances[expense.paidBy]) balances[expense.paidBy] = 0;
+    balances[expense.paidBy] += expense.amount;
+});
+
+// 4. Calculate net balance (paid - owed)
+members.forEach(memberId => {
+    const paid = balances[memberId] || 0;
+    const owed = perPerson;
+    balances[memberId] = paid - owed; // Positive = they get money, Negative = they owe
+});
+                </div>
+
+                <div class="highlight-box">
+                    <strong>💡 Balance Example:</strong>
+                    <p style="margin-top: 10px;">3 people: Alice, Bob, Charlie<br>
+                    Total expenses: $90<br>
+                    Alice paid $50, Bob paid $40, Charlie paid $0<br>
+                    Each should pay: $30<br><br>
+                    Alice: $50 - $30 = +$20 (she gets $20 back)<br>
+                    Bob: $40 - $30 = +$10 (he gets $10 back)<br>
+                    Charlie: $0 - $30 = -$30 (he owes $30)</p>
+                </div>
+
+                <p><strong>Add Expense Flow:</strong></p>
+                <ol>
+                    <li>User fills out expense form (description, amount, who paid)</li>
+                    <li>Create expense object with userId (not email!)</li>
+                    <li>Update group document: add expense to expenses array</li>
+                    <li>Real-time listener picks it up, updates UI for everyone</li>
+                </ol>
+            </div>
+
+            <div class="component-card">
+                <h4>📬 RequestsScreen.js - Request Management</h4>
+                <p><strong>Purpose:</strong> Show all join requests - both received (as admin) and sent (as member).</p>
+
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Two tabs: Received and Sent</li>
+                    <li>Show request status: pending, approved, rejected, cancelled</li>
+                    <li>Approve/reject buttons for pending received requests</li>
+                    <li>Cancel button for pending sent requests</li>
+                    <li>Full history (requests are never deleted, only status changes)</li>
+                    <li>Color-coded status indicators</li>
+                </ul>
+
+                <p><strong>Loading Requests:</strong></p>
+                <div class="code-block">
+// Received requests (where I'm the admin)
+const receivedQuery = query(
+    collection(db, 'groupRequests'),
+    where('groupAdminId', '==', userId)
+);
+
+// Sent requests (where I'm the requester)
+const sentQuery = query(
+    collection(db, 'groupRequests'),
+    where('userId', '==', userId)
+);
+                </div>
+
+                <p><strong>Approve Request Flow:</strong></p>
+                <ol>
+                    <li>User clicks approve button</li>
+                    <li>Add requester to group's members array</li>
+                    <li>Remove requester from pendingRequests array</li>
+                    <li>Update groupRequest document status to 'approved'</li>
+                    <li>Show success toast</li>
+                    <li>Reload requests to show updated status</li>
+                </ol>
+
+                <p><strong>Why Track Request History?</strong></p>
+                <p>Instead of deleting requests when they're handled, we keep them with status updates. This provides:</p>
+                <ul>
+                    <li>Audit trail of who requested to join</li>
+                    <li>Timeline of approvals/rejections</li>
+                    <li>Ability to see cancelled requests</li>
+                    <li>Better user experience (transparency)</li>
+                </ul>
+            </div>
+
+            <div class="component-card">
+                <h4>👤 ProfileScreen.js - User Profile</h4>
+                <p><strong>Purpose:</strong> Display and edit user profile information.</p>
+
+                <p><strong>Key Features:</strong></p>
+                <ul>
+                    <li>Colorful avatar based on user ID</li>
+                    <li>Edit name (email is locked)</li>
+                    <li>Show account creation date</li>
+                    <li>Save button updates Firestore</li>
+                    <li>Logout button</li>
+                </ul>
+
+                <p><strong>Profile Update:</strong></p>
+                <div class="code-block">
+// Update Firestore user document
+await updateDoc(doc(db, 'users', auth.currentUser.uid), {
+    name: name.trim()
+});
+
+Toast.show({
+    type: 'success',
+    text1: 'Profile Updated! ✨',
+    position: 'bottom',
+});
+                </div>
+            </div>
+
+            <div class="component-card">
+                <h4>🔥 firebaseConfig.js - Firebase Setup</h4>
+                <p><strong>Purpose:</strong> Initialize Firebase and handle platform-specific configuration.</p>
+
+                <p><strong>Platform-Specific Auth Persistence:</strong></p>
+                <div class="code-block">
+// Web: Use browser localStorage
+if (Platform.OS === 'web') {
+    auth = getAuth(app);
+}
+// Mobile: Use AsyncStorage
+else {
+    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+    auth = initializeAuth(app, {
+        persistence: getReactNativePersistence(AsyncStorage)
+    });
+}
+                </div>
+
+                <div class="info-box">
+                    <strong>🌐 Why Different Persistence?</strong>
+                    <p style="margin-top: 10px;">Web browsers have localStorage built-in. React Native apps need AsyncStorage (a library) to store data locally. This ensures users stay logged in when they close and reopen the app.</p>
+                </div>
+            </div>
+
+            <div class="component-card">
+                <h4>🛠️ userUtils.js - Helper Functions</h4>
+                <p><strong>Purpose:</strong> Reusable functions for user-related operations.</p>
+
+                <p><strong>Key Functions:</strong></p>
+
+                <h4>getUserName(userId)</h4>
+                <p>Fetches a user's name from Firestore with caching to avoid repeated queries.</p>
+                <div class="code-block">
+const cache = {};
+
+export async function getUserName(userId) {
+    if (cache[userId]) return cache[userId];
+
+    const userDoc = await getDoc(doc(db, 'users', userId));
+    if (userDoc.exists()) {
+        cache[userId] = userDoc.data().name;
+        return cache[userId];
+    }
+    return 'Unknown User';
+}
+                </div>
+
+                <h4>getColorForUser(identifier)</h4>
+                <p>Generates a consistent color for each user based on their ID (for avatars).</p>
+                <div class="code-block">
+export function getColorForUser(identifier) {
+    // Simple hash function
+    let hash = 0;
+    for (let i = 0; i < identifier.length; i++) {
+        hash = identifier.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    // Convert to color
+    const colors = ['#8B5CF6', '#10B981', '#F59E0B', '#EF4444', '#3B82F6', '#EC4899'];
+    return colors[Math.abs(hash) % colors.length];
+}
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Why Caching?</strong>
+                    <p style="margin-top: 10px;">If a group has 10 expenses all paid by the same person, without caching we'd make 10 identical Firestore queries. Caching means we only query once and reuse the result.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-8" class="section">
+            <h2>8. How Data Flows in the App</h2>
+
+            <h3>User Registration Flow</h3>
+            <div class="code-block">
+1. User fills signup form in AuthScreen.js
+   ↓
+2. createUserWithEmailAndPassword() creates auth account
+   ↓
+3. setDoc() creates user document in Firestore users collection
+   ↓
+4. onAuthStateChanged() in App.js detects new user
+   ↓
+5. App.js renders GroupsScreen.js
+   ↓
+6. GroupsScreen.js queries groups where user is a member (empty initially)
+            </div>
+
+            <h3>Create Group Flow</h3>
+            <div class="code-block">
+1. User clicks "Create New Group" button
+   ↓
+2. Modal appears with form
+   ↓
+3. User enters group name, selects private/open
+   ↓
+4. Random code generated (e.g., "ABC123")
+   ↓
+5. addDoc() creates group document in Firestore
+   {
+       name: "Vacation",
+       code: "ABC123",
+       createdBy: "user123",
+       members: ["user123"],
+       isPrivate: true,
+       expenses: [],
+       pendingRequests: []
+   }
+   ↓
+6. onSnapshot() listener in GroupsScreen.js fires
+   ↓
+7. New group appears in list instantly
+            </div>
+
+            <h3>Add Expense Flow</h3>
+            <div class="code-block">
+1. User in GroupDetailScreen.js clicks "Add Expense"
+   ↓
+2. Modal form appears
+   ↓
+3. User fills: description="Dinner", amount=50, paidBy="user123"
+   ↓
+4. updateDoc() adds expense to group's expenses array
+   ↓
+5. onSnapshot() in GroupDetailScreen.js fires on ALL devices viewing this group
+   ↓
+6. All users see new expense instantly + updated balances
+            </div>
+
+            <h3>Join Private Group Flow</h3>
+            <div class="code-block">
+1. User B enters group code "ABC123"
+   ↓
+2. Query Firestore: where('code', '==', 'ABC123')
+   ↓
+3. Found! Check if group.isPrivate === true
+   ↓
+4. Add User B to group.pendingRequests array
+   ↓
+5. Create document in groupRequests collection:
+   {
+       userId: "userB",
+       groupId: "group789",
+       groupAdminId: "userA",
+       status: "pending"
+   }
+   ↓
+6. Admin (User A) sees notification badge on bell icon
+   ↓
+7. Admin opens RequestsScreen.js
+   ↓
+8. Admin clicks "Approve"
+   ↓
+9. User B added to group.members array
+   ↓
+10. User B removed from group.pendingRequests
+   ↓
+11. groupRequest status changed to "approved"
+   ↓
+12. User B's GroupsScreen.js onSnapshot() fires
+   ↓
+13. User B sees the group appear in their list
+            </div>
+
+            <div class="info-box">
+                <strong>🔄 The Power of Real-time:</strong>
+                <p style="margin-top: 10px;">Notice how we never call "refresh" or navigate away and back. Every screen uses <span class="inline-code">onSnapshot()</span> to listen for changes. When anyone modifies data, Firebase pushes updates to all connected devices within milliseconds!</p>
+            </div>
+        </div>
+
+        <div id="section-9" class="section">
+            <h2>9. Styling System</h2>
+
+            <h3>How Styling Works in React Native</h3>
+            <p>Unlike web development where you write CSS in separate files, React Native uses <strong>JavaScript objects</strong> for styling:</p>
+
+            <div class="code-block">
+// Create stylesheet
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: '#F1F5F9',
+        padding: 20,
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: '800',
+        color: '#1E293B',
+    },
+});
+
+// Apply styles
+&lt;View style={styles.container}&gt;
+    &lt;Text style={styles.title}&gt;Hello&lt;/Text&gt;
+&lt;/View&gt;
+            </div>
+
+            <h3>Key Styling Differences from Web CSS</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>CSS Property</th>
+                        <th>React Native Equivalent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="inline-code">font-size: 16px;</span></td>
+                        <td><span class="inline-code">fontSize: 16</span> (no units!)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="inline-code">background-color: blue;</span></td>
+                        <td><span class="inline-code">backgroundColor: 'blue'</span> (camelCase)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="inline-code">margin-top: 10px;</span></td>
+                        <td><span class="inline-code">marginTop: 10</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="inline-code">display: flex;</span></td>
+                        <td>Default (everything is flex by default)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="inline-code">flex-direction: row;</span></td>
+                        <td><span class="inline-code">flexDirection: 'row'</span> (default is 'column'!)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Common Style Properties</h3>
+
+            <h4>Layout (Flexbox):</h4>
+            <div class="code-block">
+{
+    flex: 1,                    // Take up available space
+    flexDirection: 'row',       // Horizontal layout (default is 'column')
+    justifyContent: 'center',   // Main axis alignment
+    alignItems: 'center',       // Cross axis alignment
+    gap: 10,                    // Space between children
+}
+            </div>
+
+            <h4>Spacing:</h4>
+            <div class="code-block">
+{
+    padding: 20,           // All sides
+    paddingVertical: 10,   // Top and bottom
+    paddingHorizontal: 15, // Left and right
+    margin: 10,            // All sides
+    marginTop: 20,         // Individual side
+}
+            </div>
+
+            <h4>Appearance:</h4>
+            <div class="code-block">
+{
+    backgroundColor: '#8B5CF6',
+    borderRadius: 12,         // Rounded corners
+    borderWidth: 2,           // Border thickness
+    borderColor: '#E2E8F0',   // Border color
+    shadowColor: '#000',      // Shadow (iOS)
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,             // Shadow (Android)
+}
+            </div>
+
+            <h4>Text:</h4>
+            <div class="code-block">
+{
+    fontSize: 16,
+    fontWeight: '700',        // '400', '600', '700', '800', '900'
+    color: '#1E293B',
+    textAlign: 'center',
+    letterSpacing: 0.5,
+}
+            </div>
+
+            <h3>Conditional Styling</h3>
+            <p>You can combine multiple styles and apply them conditionally:</p>
+
+            <div class="code-block">
+// Array of styles (applied left to right)
+&lt;View style={[styles.button, isDisabled && styles.buttonDisabled]}&gt;
+
+// Inline conditional
+&lt;View style={{
+    backgroundColor: isPrimary ? '#8B5CF6' : '#6366F1'
+}}&gt;
+            </div>
+
+            <h3>Our Design System</h3>
+            <p>The app uses a consistent color palette:</p>
+
+            <div class="code-block">
+Primary Purple:    #8B5CF6 (buttons, headers)
+Secondary Blue:    #6366F1 (secondary actions)
+Background:        #F1F5F9 (page background)
+Card Background:   #FFFFFF (white cards)
+Text Primary:      #1E293B (headings)
+Text Secondary:    #64748B (descriptions)
+Border:            #E2E8F0 (dividers, borders)
+Success Green:     #10B981 (approve, success messages)
+Error Red:         #EF4444 (reject, errors)
+Warning Yellow:    #F59E0B (pending status)
+            </div>
+        </div>
+
+        <div id="section-10" class="section">
+            <h2>10. Key Concepts & Patterns</h2>
+
+            <h3>1. React Hooks</h3>
+            <p>Hooks are functions that let you use React features in functional components:</p>
+
+            <h4>useState - Manage Component State</h4>
+            <div class="code-block">
+// Declare state variable
+const [count, setCount] = useState(0);
+
+// Update state
+setCount(count + 1);      // New value
+setCount(prev => prev + 1); // Function (better for updates based on previous value)
+            </div>
+
+            <h4>useEffect - Side Effects & Lifecycle</h4>
+            <div class="code-block">
+// Run once on mount
+useEffect(() => {
+    console.log('Component mounted');
+}, []);
+
+// Run when dependencies change
+useEffect(() => {
+    console.log('User changed:', user);
+}, [user]);
+
+// Cleanup function
+useEffect(() => {
+    const subscription = subscribeToData();
+    return () => subscription.unsubscribe(); // Runs on unmount
+}, []);
+            </div>
+
+            <h3>2. Async/Await Pattern</h3>
+            <p>Firebase operations are asynchronous (they take time). We use async/await to handle them:</p>
+
+            <div class="code-block">
+// Without async/await (callback hell)
+createUser(data).then(result => {
+    createProfile(result).then(profile => {
+        updateSettings(profile).then(() => {
+            console.log('Done!');
+        });
+    });
+});
+
+// With async/await (clean and readable)
+try {
+    const result = await createUser(data);
+    const profile = await createProfile(result);
+    await updateSettings(profile);
+    console.log('Done!');
+} catch (error) {
+    console.error('Error:', error);
+}
+            </div>
+
+            <h3>3. Loading States</h3>
+            <p>Always show feedback when operations are in progress:</p>
+
+            <div class="code-block">
+const [loading, setLoading] = useState(false);
+
+const handleSubmit = async () => {
+    setLoading(true);
+    Toast.show({ text1: 'Processing...' });
+
+    try {
+        await performOperation();
+        Toast.show({ type: 'success', text1: 'Success!' });
+    } catch (error) {
+        Toast.show({ type: 'error', text1: 'Failed!' });
+    } finally {
+        setLoading(false); // Always runs
+    }
+};
+
+// In render
+&lt;TouchableOpacity
+    disabled={loading}
+    style={[styles.button, loading && styles.buttonDisabled]}
+&gt;
+    {loading ? &lt;ActivityIndicator /&gt; : &lt;Text&gt;Submit&lt;/Text&gt;}
+&lt;/TouchableOpacity&gt;
+            </div>
+
+            <h3>4. Real-time Listeners Pattern</h3>
+            <p>Always clean up Firebase listeners to prevent memory leaks:</p>
+
+            <div class="code-block">
+useEffect(() => {
+    // Start listening
+    const unsubscribe = onSnapshot(docRef, (snapshot) => {
+        setData(snapshot.data());
+    });
+
+    // Stop listening when component unmounts
+    return () => unsubscribe();
+}, [docId]); // Re-subscribe if docId changes
+            </div>
+
+            <h3>5. Error Handling</h3>
+            <p>Always handle errors gracefully with try/catch:</p>
+
+            <div class="code-block">
+try {
+    await riskyOperation();
+} catch (error) {
+    console.error('Full error:', error);
+
+    // User-friendly messages
+    let message = 'Something went wrong';
+    if (error.code === 'permission-denied') {
+        message = 'You do not have permission';
+    } else if (error.code === 'not-found') {
+        message = 'Item not found';
+    }
+
+    Toast.show({ type: 'error', text1: message });
+}
+            </div>
+
+            <h3>6. Prop Drilling (How Data Passes Down)</h3>
+            <p>Parent components pass functions to children via props:</p>
+
+            <div class="code-block">
+// App.js (parent)
+&lt;GroupsScreen onSelectGroup={setSelectedGroup} /&gt;
+
+// GroupsScreen.js (child)
+export default function GroupsScreen({ onSelectGroup }) {
+    return (
+        &lt;TouchableOpacity onPress={() => onSelectGroup(group)}&gt;
+            &lt;Text&gt;{group.name}&lt;/Text&gt;
+        &lt;/TouchableOpacity&gt;
+    );
+}
+            </div>
+
+            <h3>7. Component Communication Pattern</h3>
+            <div class="code-block">
+App.js
+  ├── Manages global state (user, selectedGroup)
+  ├── Passes callbacks down to children
+  └── Children call callbacks to trigger navigation
+
+Example:
+GroupsScreen receives: onSelectGroup, onShowProfile
+GroupsScreen calls: onSelectGroup(group) when user taps a group
+App.js receives callback, updates selectedGroup state
+App.js rerenders with GroupDetailScreen
+            </div>
+        </div>
+
+        <div id="section-11" class="section">
+            <h2>11. Running the Project</h2>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Node.js installed (v14 or higher)</li>
+                <li>Expo Go app on your phone (from App Store / Play Store)</li>
+                <li>Text editor (VS Code recommended)</li>
+            </ul>
+
+            <h3>Setup Steps</h3>
+            <ol>
+                <li><strong>Navigate to project folder:</strong>
+                    <div class="code-block">cd /Users/venkateshahanamsagar/Desktop/MyFirstApp</div>
+                </li>
+
+                <li><strong>Install dependencies:</strong>
+                    <div class="code-block">npm install</div>
+                </li>
+
+                <li><strong>Start development server:</strong>
+                    <div class="code-block">npx expo start</div>
+                </li>
+
+                <li><strong>Test on your device:</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>Open Expo Go app on your phone</li>
+                        <li>Scan the QR code from terminal</li>
+                        <li>App loads in ~10 seconds</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Available Scripts</h3>
+            <div class="code-block">
+npx expo start          # Start development server
+npx expo start --web    # Run in web browser
+npx expo start --android # Run on Android emulator
+npx expo start --ios    # Run on iOS simulator (Mac only)
+            </div>
+
+            <h3>Making Changes</h3>
+            <ol>
+                <li>Edit any <span class="inline-code">.js</span> file in your text editor</li>
+                <li>Save the file</li>
+                <li>App automatically reloads on your phone (Fast Refresh)</li>
+                <li>See changes instantly!</li>
+            </ol>
+
+            <h3>Common Issues & Solutions</h3>
+
+            <div class="highlight-box">
+                <strong>⚠️ "Network response timed out"</strong>
+                <p style="margin-top: 10px;">Make sure your phone and computer are on the same WiFi network.</p>
+            </div>
+
+            <div class="highlight-box">
+                <strong>⚠️ "Cannot find module"</strong>
+                <p style="margin-top: 10px;">Run <span class="inline-code">npm install</span> to install missing dependencies.</p>
+            </div>
+
+            <div class="highlight-box">
+                <strong>⚠️ "Firebase permission denied"</strong>
+                <p style="margin-top: 10px;">Check Firestore security rules in Firebase Console. Make sure authenticated users can read/write data.</p>
+            </div>
+
+            <h3>Debugging</h3>
+            <ul>
+                <li><strong>Console logs:</strong> Shake your phone → "Debug Remote JS" → Open browser console</li>
+                <li><strong>React DevTools:</strong> Install React Native Debugger app</li>
+                <li><strong>Firebase logs:</strong> Check Firebase Console for database queries</li>
+                <li><strong>Error boundaries:</strong> Add try/catch blocks around async operations</li>
+            </ul>
+
+            <h3>Building for Production</h3>
+            <p>To create installable apps for App Store / Play Store:</p>
+
+            <ol>
+                <li><strong>Install EAS CLI:</strong>
+                    <div class="code-block">npm install -g eas-cli</div>
+                </li>
+
+                <li><strong>Login to Expo:</strong>
+                    <div class="code-block">eas login</div>
+                </li>
+
+                <li><strong>Configure project:</strong>
+                    <div class="code-block">eas build:configure</div>
+                </li>
+
+                <li><strong>Build for Android:</strong>
+                    <div class="code-block">eas build --platform android</div>
+                </li>
+
+                <li><strong>Build for iOS:</strong>
+                    <div class="code-block">eas build --platform ios</div>
+                </li>
+            </ol>
+
+            <div class="info-box">
+                <strong>📱 Note:</strong> Building iOS apps requires an Apple Developer account ($99/year). Android builds are free but you need a Google Play Developer account ($25 one-time fee) to publish.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Congratulations! 🎉</h2>
+            <p>You've built a complete bill-splitting app with:</p>
+            <ul>
+                <li>✅ User authentication</li>
+                <li>✅ Real-time database</li>
+                <li>✅ Group management</li>
+                <li>✅ Expense tracking</li>
+                <li>✅ Admin approval system</li>
+                <li>✅ Beautiful UI with loading states</li>
+                <li>✅ Cross-platform support (iOS, Android, Web)</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>🚀 Next Steps:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>Add expense editing/deletion</li>
+                    <li>Implement notifications (push notifications via Firebase)</li>
+                    <li>Add expense categories and filtering</li>
+                    <li>Create settlement suggestions ("Bob should pay Alice $15")</li>
+                    <li>Add profile pictures with image uploads</li>
+                    <li>Implement expense attachments (receipts)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>SplitEasy Documentation</strong></p>
+            <p>Generated on January 2025</p>
+            <p style="margin-top: 20px;">Built with React Native + Expo + Firebase</p>
+        </div>
+    </div>
+</body>
+</html>
